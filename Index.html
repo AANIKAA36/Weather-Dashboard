@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Weather Dashboard</h1>
+            <div class="search-container">
+                <form class="search-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        class="form-control search-input" 
+                        id="cityInput" 
+                        placeholder="Enter city name..."
+                        required
+                        autocomplete="off"
+                        aria-label="City name"
+                    >
+                    <button type="submit" class="btn btn--primary search-btn" id="searchBtn">
+                        <span class="search-icon">🔍</span>
+                        Search
+                    </button>
+                </form>
+                <div class="temp-toggle">
+                    <button class="btn btn--secondary temp-toggle-btn active" id="celsiusBtn" data-unit="celsius">°C</button>
+                    <button class="btn btn--secondary temp-toggle-btn" id="fahrenheitBtn" data-unit="fahrenheit">°F</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Error Message -->
+        <div class="error-container hidden" id="errorContainer">
+            <div class="error-message">
+                <span class="error-icon">⚠️</span>
+                <p id="errorText"></p>
+                <button class="btn btn--outline retry-btn" id="retryBtn">Try Again</button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-container hidden" id="loadingContainer">
+            <div class="loading-spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Weather Content -->
+        <main class="weather-content hidden" id="weatherContent">
+            <!-- Current Weather Card -->
+            <section class="current-weather-section">
+                <div class="card current-weather-card">
+                    <div class="card__body">
+                        <div class="current-weather-header">
+                            <div class="location-info">
+                                <h2 id="currentLocation">London, GB</h2>
+                                <p class="current-date" id="currentDate"></p>
+                            </div>
+                            <div class="weather-icon-large" id="currentIcon">☀️</div>
+                        </div>
+                        
+                        <div class="current-weather-main">
+                            <div class="temperature-display">
+                                <span class="temperature-large" id="currentTemp">15°</span>
+                                <span class="feels-like">Feels like <span id="feelsLike">14°</span></span>
+                            </div>
+                            <div class="weather-description">
+                                <p id="currentDescription">Scattered clouds</p>
+                            </div>
+                        </div>
+
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Humidity</span>
+                                <span class="detail-value" id="humidity">72%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Wind Speed</span>
+                                <span class="detail-value" id="windSpeed">3.2 m/s</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Pressure</span>
+                                <span class="detail-value" id="pressure">1013 hPa</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Wind Direction</span>
+                                <span class="detail-value" id="windDirection">SW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3-Day Forecast -->
+            <section class="forecast-section">
+                <h3>3-Day Forecast</h3>
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- Forecast cards will be dynamically generated -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Sample Cities -->
+        <div class="sample-cities">
+            <p>Quick search:</p>
+            <div class="city-buttons">
+                <button class="city-btn" data-city="London">London</button>
+                <button class="city-btn" data-city="New York">New York</button>
+                <button class="city-btn" data-city="Tokyo">Tokyo</button>
+                <button class="city-btn" data-city="Paris">Paris</button>
+                <button class="city-btn" data-city="Sydney">Sydney</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
